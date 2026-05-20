@@ -1,0 +1,131 @@
+import React from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, Alert } from 'react-native';
+import { colors, fonts } from '../theme/colors';
+import { useGameStore } from '../store/useGameStore';
+
+interface RowProps {
+  label: string;
+  onPress: () => void;
+  danger?: boolean;
+}
+
+function Row({ label, onPress, danger }: RowProps) {
+  return (
+    <TouchableOpacity style={styles.row} onPress={onPress} activeOpacity={0.7}>
+      <Text style={[styles.rowText, danger && styles.rowDanger]}>{label}</Text>
+      <Text style={styles.rowChevron}>{'>'}</Text>
+    </TouchableOpacity>
+  );
+}
+
+export default function MoreScreen() {
+  const resetAll = useGameStore((s) => s.resetAll);
+
+  function handleReset() {
+    Alert.alert(
+      'Reset Everything?',
+      'This will clear all progress, points, and settings. This cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        { text: 'Reset', style: 'destructive', onPress: resetAll },
+      ]
+    );
+  }
+
+  return (
+    <SafeAreaView style={styles.root}>
+      <View style={styles.inner}>
+        <Text style={styles.heading}>More</Text>
+        <View style={styles.divider} />
+
+        <View style={styles.group}>
+          <Text style={styles.groupLabel}>About</Text>
+          <Row label="About IGNITE" onPress={() => {}} />
+          <Row label="18+ Content Notice" onPress={() => {}} />
+        </View>
+
+        <View style={styles.group}>
+          <Text style={styles.groupLabel}>Session</Text>
+          <Row label="Reset Session" onPress={handleReset} danger />
+        </View>
+
+        <Text style={styles.version}>IGNITE v1.0</Text>
+        <Text style={styles.legal}>
+          For consenting adults 18 and over. All content is fictional and intended for entertainment.
+        </Text>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: colors.bg,
+  },
+  inner: {
+    flex: 1,
+    paddingHorizontal: 28,
+    paddingTop: 40,
+  },
+  heading: {
+    fontFamily: fonts.cinzelBold,
+    fontSize: 34,
+    color: colors.cream,
+    letterSpacing: 4,
+    marginBottom: 16,
+  },
+  divider: {
+    width: 60,
+    height: 1,
+    backgroundColor: colors.gold,
+    opacity: 0.7,
+    marginBottom: 36,
+  },
+  group: {
+    marginBottom: 28,
+  },
+  groupLabel: {
+    fontFamily: fonts.cinzel,
+    fontSize: 11,
+    color: colors.gold,
+    letterSpacing: 3,
+    marginBottom: 12,
+  },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 16,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: colors.creamFaint,
+  },
+  rowText: {
+    fontFamily: fonts.cormorant,
+    fontSize: 18,
+    color: colors.creamDim,
+  },
+  rowDanger: {
+    color: colors.red,
+  },
+  rowChevron: {
+    fontFamily: fonts.cormorant,
+    fontSize: 16,
+    color: colors.creamFaint,
+  },
+  version: {
+    fontFamily: fonts.cinzel,
+    fontSize: 11,
+    color: colors.creamFaint,
+    letterSpacing: 2,
+    marginTop: 'auto',
+    paddingBottom: 8,
+  },
+  legal: {
+    fontFamily: fonts.cormorant,
+    fontSize: 13,
+    color: 'rgba(253,240,213,0.25)',
+    lineHeight: 19,
+    paddingBottom: 16,
+  },
+});
