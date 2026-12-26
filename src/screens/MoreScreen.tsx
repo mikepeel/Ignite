@@ -51,6 +51,8 @@ export default function MoreScreen() {
           <Text style={styles.groupLabel}>About</Text>
           <Row label="About IGNITE" onPress={() => navigation.navigate('About')} />
           <Row label="18+ Content Notice" onPress={() => navigation.navigate('ContentNotice')} />
+          <Row label="Privacy Policy" onPress={() => navigation.navigate('PrivacyPolicy')} />
+          <Row label="Terms of Use" onPress={() => navigation.navigate('Terms')} />
         </View>
 
         <View style={styles.group}>
