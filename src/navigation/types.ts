@@ -9,6 +9,8 @@ export type RootStackParamList = {
   Setup: undefined;
   Main: undefined;
   Dice: undefined;
+  About: undefined;
+  ContentNotice: undefined;
 };
 
 export type MainTabParamList = {
@@ -20,11 +22,18 @@ export type MainTabParamList = {
 export type WelcomeScreenProps = NativeStackScreenProps<RootStackParamList, 'Welcome'>;
 export type SetupScreenProps = NativeStackScreenProps<RootStackParamList, 'Setup'>;
 export type DiceScreenProps = NativeStackScreenProps<RootStackParamList, 'Dice'>;
+export type AboutScreenProps = NativeStackScreenProps<RootStackParamList, 'About'>;
+export type ContentNoticeScreenProps = NativeStackScreenProps<RootStackParamList, 'ContentNotice'>;
 export type PlayTabProps = BottomTabScreenProps<MainTabParamList, 'Play'>;
 export type LevelUpTabProps = BottomTabScreenProps<MainTabParamList, 'LevelUp'>;
 export type MoreTabProps = BottomTabScreenProps<MainTabParamList, 'More'>;
 
 export type PlayNavigation = CompositeNavigationProp<
   BottomTabNavigationProp<MainTabParamList, 'Play'>,
+  NativeStackNavigationProp<RootStackParamList>
+>;
+
+export type MoreNavigation = CompositeNavigationProp<
+  BottomTabNavigationProp<MainTabParamList, 'More'>,
   NativeStackNavigationProp<RootStackParamList>
 >;

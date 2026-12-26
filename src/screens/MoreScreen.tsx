@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, Alert } from 'react-native';
 import { colors, fonts } from '../theme/colors';
 import { useGameStore } from '../store/useGameStore';
+import { useNavigation } from '@react-navigation/native';
+import type { MoreNavigation } from '../navigation/types';
 
 interface RowProps {
   label: string;
@@ -11,7 +13,13 @@ interface RowProps {
 
 function Row({ label, onPress, danger }: RowProps) {
   return (
-    <TouchableOpacity style={styles.row} onPress={onPress} activeOpacity={0.7}>
+    <TouchableOpacity
+      style={styles.row}
+      onPress={onPress}
+      activeOpacity={0.7}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+    >
       <Text style={[styles.rowText, danger && styles.rowDanger]}>{label}</Text>
       <Text style={styles.rowChevron}>{'>'}</Text>
     </TouchableOpacity>
@@ -19,6 +27,7 @@ function Row({ label, onPress, danger }: RowProps) {
 }
 
 export default function MoreScreen() {
+  const navigation = useNavigation<MoreNavigation>();
   const resetAll = useGameStore((s) => s.resetAll);
 
   function handleReset() {
@@ -40,8 +49,8 @@ export default function MoreScreen() {
 
         <View style={styles.group}>
           <Text style={styles.groupLabel}>About</Text>
-          <Row label="About IGNITE" onPress={() => {}} />
-          <Row label="18+ Content Notice" onPress={() => {}} />
+          <Row label="About IGNITE" onPress={() => navigation.navigate('About')} />
+          <Row label="18+ Content Notice" onPress={() => navigation.navigate('ContentNotice')} />
         </View>
 
         <View style={styles.group}>
