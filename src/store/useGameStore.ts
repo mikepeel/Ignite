@@ -14,6 +14,7 @@ export const GAME_MODES: { id: GameMode; label: string; tagline: string }[] = [
 ];
 
 interface GameState {
+  ageVerified: boolean;
   hasOnboarded: boolean;
   playerCount: 1 | 2;
   mode: GameMode;
@@ -25,6 +26,7 @@ interface GameState {
   sessionDrawnIds: string[];
   currentCardId: string | null;
 
+  confirmAge: () => void;
   setPlayerCount: (count: 1 | 2) => void;
   setMode: (mode: GameMode) => void;
   toggleOffLimitsTag: (tag: Tag) => void;
@@ -38,6 +40,7 @@ interface GameState {
 }
 
 const DEFAULT_STATE = {
+  ageVerified: false,
   hasOnboarded: false,
   playerCount: 2 as const,
   mode: 'romantic' as GameMode,
@@ -53,6 +56,8 @@ export const useGameStore = create<GameState>()(
   persist(
     (set) => ({
       ...DEFAULT_STATE,
+
+      confirmAge: () => set({ ageVerified: true }),
 
       setPlayerCount: (count) => set({ playerCount: count }),
 
@@ -109,7 +114,11 @@ export const useGameStore = create<GameState>()(
           isGameActive: false,
         }),
 
-      resetAll: () => set({ ...DEFAULT_STATE }),
+      resetAll: () =>
+        set((state) => ({
+          ...DEFAULT_STATE,
+          ageVerified: state.ageVerified,
+        })),
     }),
     {
       name: 'ignite-game-store',

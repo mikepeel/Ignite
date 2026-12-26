@@ -12,7 +12,8 @@
       "backgroundColor": "#090503"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anonymous.ignite"
     },
     "android": {
       "adaptiveIcon": {
@@ -27,7 +28,21 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "expo-font"
+      "expo-font",
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "15.1"
+          }
+        }
+      ],
+      [
+        "./plugins/withIosPodDeploymentTarget",
+        {
+          "deploymentTarget": "15.1"
+        }
+      ]
     ]
   }
 }

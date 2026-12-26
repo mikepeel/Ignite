@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -14,12 +14,15 @@ import { Cinzel_400Regular, Cinzel_700Bold } from '@expo-google-fonts/cinzel';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 
+import AgeGateScreen from './src/screens/AgeGateScreen';
 import WelcomeScreen from './src/screens/WelcomeScreen';
 import SetupScreen from './src/screens/SetupScreen';
 import PlayScreen from './src/screens/PlayScreen';
 import LevelUpScreen from './src/screens/LevelUpScreen';
 import MoreScreen from './src/screens/MoreScreen';
 import DiceScreen from './src/screens/DiceScreen';
+import AboutScreen from './src/screens/AboutScreen';
+import ContentNoticeScreen from './src/screens/ContentNoticeScreen';
 import { colors, fonts } from './src/theme/colors';
 import type { RootStackParamList, MainTabParamList } from './src/navigation/types';
 import { useGameStore } from './src/store/useGameStore';
@@ -78,6 +81,8 @@ function MainTabs() {
 
 export default function App() {
   const hasOnboarded = useGameStore((s) => s.hasOnboarded);
+  const ageVerified = useGameStore((s) => s.ageVerified);
+  const [storeHydrated, setStoreHydrated] = useState(() => useGameStore.persist.hasHydrated());
 
   const [fontsLoaded, fontError] = useFonts({
     CormorantGaramond_400Regular,
@@ -88,33 +93,49 @@ export default function App() {
   });
 
   useEffect(() => {
-    if (fontsLoaded || fontError) {
+    const unsubscribe = useGameStore.persist.onFinishHydration(() => {
+      setStoreHydrated(true);
+    });
+    if (useGameStore.persist.hasHydrated()) {
+      setStoreHydrated(true);
+    }
+    return unsubscribe;
+  }, []);
+
+  useEffect(() => {
+    if ((fontsLoaded || fontError) && storeHydrated) {
       SplashScreen.hideAsync();
     }
-  }, [fontsLoaded, fontError]);
+  }, [fontsLoaded, fontError, storeHydrated]);
 
-  if (!fontsLoaded && !fontError) {
+  if ((!fontsLoaded && !fontError) || !storeHydrated) {
     return null;
   }
 
   return (
     <SafeAreaProvider>
       <StatusBar style="light" backgroundColor={colors.bg} />
-      <NavigationContainer>
-        <Stack.Navigator
-          screenOptions={{ headerShown: false, animation: 'fade' }}
-          initialRouteName={hasOnboarded ? 'Main' : 'Welcome'}
-        >
-          <Stack.Screen name="Welcome" component={WelcomeScreen} />
-          <Stack.Screen name="Setup" component={SetupScreen} />
-          <Stack.Screen name="Main" component={MainTabs} />
-          <Stack.Screen
-            name="Dice"
-            component={DiceScreen}
-            options={{ animation: 'slide_from_bottom' }}
-          />
-        </Stack.Navigator>
-      </NavigationContainer>
+      {!ageVerified ? (
+        <AgeGateScreen />
+      ) : (
+        <NavigationContainer>
+          <Stack.Navigator
+            screenOptions={{ headerShown: false, animation: 'fade' }}
+            initialRouteName={hasOnboarded ? 'Main' : 'Welcome'}
+          >
+            <Stack.Screen name="Welcome" component={WelcomeScreen} />
+            <Stack.Screen name="Setup" component={SetupScreen} />
+            <Stack.Screen name="Main" component={MainTabs} />
+            <Stack.Screen
+              name="Dice"
+              component={DiceScreen}
+              options={{ animation: 'slide_from_bottom' }}
+            />
+            <Stack.Screen name="About" component={AboutScreen} />
+            <Stack.Screen name="ContentNotice" component={ContentNoticeScreen} />
+          </Stack.Navigator>
+        </NavigationContainer>
+      )}
     </SafeAreaProvider>
   );
 }
