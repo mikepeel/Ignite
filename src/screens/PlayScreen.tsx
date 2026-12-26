@@ -24,7 +24,11 @@ type LastResult =
 export default function PlayScreen() {
   const navigation = useNavigation<PlayNavigation>();
   const { draw, remaining } = useNoRepeatDraw();
-  const { currentCardId, completeCard, skipCard, points, mode } = useGameStore();
+  const currentCardId = useGameStore((s) => s.currentCardId);
+  const completeCard = useGameStore((s) => s.completeCard);
+  const skipCard = useGameStore((s) => s.skipCard);
+  const points = useGameStore((s) => s.points);
+  const mode = useGameStore((s) => s.mode);
 
   const card = currentCardId ? library.find((c) => c.id === currentCardId) ?? null : null;
 

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Animated,
   StyleSheet,
@@ -18,6 +18,15 @@ export default function DiceScreen({ navigation }: DiceScreenProps) {
 
   const fadeAnim = useRef(new Animated.Value(1)).current;
   const scaleAnim = useRef(new Animated.Value(1)).current;
+  const rollTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (rollTimeout.current !== null) {
+        clearTimeout(rollTimeout.current);
+      }
+    };
+  }, []);
 
   const handleRoll = () => {
     if (rolling) return;
@@ -39,7 +48,13 @@ export default function DiceScreen({ navigation }: DiceScreenProps) {
       ]),
     ]).start(() => setRolling(false));
 
-    setTimeout(() => setResult(rollDice()), 110);
+    if (rollTimeout.current !== null) {
+      clearTimeout(rollTimeout.current);
+    }
+    rollTimeout.current = setTimeout(() => {
+      setResult(rollDice());
+      rollTimeout.current = null;
+    }, 110);
   };
 
   const dice: { label: string; value: string | null }[] = [

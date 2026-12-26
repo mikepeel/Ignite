@@ -29,15 +29,33 @@ function Row({ label, onPress, danger }: RowProps) {
 
 export default function MoreScreen() {
   const navigation = useNavigation<MoreNavigation>();
-  const resetAll = useGameStore((s) => s.resetAll);
+  const resetSession = useGameStore((s) => s.resetSession);
+  const eraseAllLocalData = useGameStore((s) => s.eraseAllLocalData);
 
-  function handleReset() {
+  function handleResetSession() {
     Alert.alert(
-      'Reset Everything?',
-      'This will clear all progress, points, and settings. This cannot be undone.',
+      'Reset Current Session?',
+      'This clears the cards drawn in the current session and the current prompt. Points, completed cards, preferences, and age confirmation stay on this device.',
       [
         { text: 'Cancel', style: 'cancel' },
-        { text: 'Reset', style: 'destructive', onPress: resetAll },
+        { text: 'Reset', style: 'destructive', onPress: resetSession },
+      ]
+    );
+  }
+
+  function handleEraseAllLocalData() {
+    Alert.alert(
+      'Erase All Local Data?',
+      'This deletes age confirmation, progress, points, preferences, and session history from this device. The app will return to the 18+ age confirmation screen. This cannot be undone.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Erase',
+          style: 'destructive',
+          onPress: () => {
+            void eraseAllLocalData();
+          },
+        },
       ]
     );
   }
@@ -58,7 +76,8 @@ export default function MoreScreen() {
 
         <View style={styles.group}>
           <Text style={styles.groupLabel}>Session</Text>
-          <Row label="Reset Session" onPress={handleReset} danger />
+          <Row label="Reset Current Session" onPress={handleResetSession} danger />
+          <Row label="Erase All Local Data" onPress={handleEraseAllLocalData} danger />
         </View>
 
         <Text style={styles.version}>IGNITE v1.0</Text>

@@ -38,8 +38,9 @@ export default function ContentNoticeScreen({ navigation }: ContentNoticeScreenP
           advice, or a substitute for honest conversation between partners.
         </Text>
         <Text style={styles.body}>
-          If you are under 18, close the app. Access requires an explicit age confirmation on first
-          launch.
+          If you are under 18, close the app. Access requires you to confirm that you are 18 or
+          older before the rest of the app is shown, and again after Erase All Local Data. That
+          confirmation is stored on this device and is not an identity check.
         </Text>
       </ScrollView>
     </SafeAreaView>

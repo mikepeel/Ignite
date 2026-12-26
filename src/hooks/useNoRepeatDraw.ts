@@ -5,7 +5,11 @@ import type { Card, Tag } from '../data/library';
 import { getLevelForPoints } from '../data/levels';
 
 export function useNoRepeatDraw() {
-  const { points, offLimitsTags, sessionDrawnIds, markDrawn, setCurrentCard } = useGameStore();
+  const points = useGameStore((s) => s.points);
+  const offLimitsTags = useGameStore((s) => s.offLimitsTags);
+  const sessionDrawnIds = useGameStore((s) => s.sessionDrawnIds);
+  const markDrawn = useGameStore((s) => s.markDrawn);
+  const setCurrentCard = useGameStore((s) => s.setCurrentCard);
 
   const currentLevel = getLevelForPoints(points);
 

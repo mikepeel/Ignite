@@ -33,8 +33,10 @@ export default function TermsScreen({ navigation }: TermsScreenProps) {
         <Text style={styles.section}>Adults only</Text>
         <Text style={styles.body}>
           IGNITE is strictly for consenting adults 18 years of age or older. The app includes
-          romantic and intimate themes that are not appropriate for minors. Access requires an
-          explicit age confirmation on first launch.
+          romantic, sensual, and intimate themes that are not appropriate for minors. Access
+          requires you to confirm that you are 18 or older before the rest of the app is shown, and
+          again after Erase All Local Data. That confirmation is a self-attestation stored on this
+          device. It is not an identity check.
         </Text>
 
         <Text style={styles.section}>Consent and play</Text>
@@ -52,9 +54,12 @@ export default function TermsScreen({ navigation }: TermsScreenProps) {
 
         <Text style={styles.section}>Local data</Text>
         <Text style={styles.body}>
-          IGNITE stores progress, points, and preferences only on this device with AsyncStorage.
-          There are no accounts, servers, ads, analytics, or tracking. You can clear all local data
-          at any time with Reset Session on the More screen, or by uninstalling the app.
+          IGNITE stores age confirmation, progress, points, preferences, and session history only on
+          this device with AsyncStorage. There are no accounts, servers, ads, analytics, or tracking
+          code in the app. Reset Current Session on the More screen clears the cards drawn in the
+          current session and the current prompt. Erase All Local Data on the More screen deletes
+          all of that on-device data and returns the app to the 18+ age confirmation screen.
+          Uninstalling the app also removes the on-device store.
         </Text>
 
         <Text style={styles.section}>No warranty</Text>
@@ -65,8 +70,8 @@ export default function TermsScreen({ navigation }: TermsScreenProps) {
 
         <Text style={styles.section}>Changes</Text>
         <Text style={styles.body}>
-          These terms may be updated on this screen. Continued use of IGNITE after an update means
-          you accept the revised terms.
+          These terms may be updated on this screen. Please review them after an update. Continued
+          use of IGNITE after an update means you accept the revised terms.
         </Text>
 
         <Text style={styles.meta}>Last updated December 2026</Text>
