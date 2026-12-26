@@ -57,7 +57,8 @@
         {
           "deploymentTarget": "15.1"
         }
-      ]
+      ],
+      "./plugins/withIosSceneLifecycle"
     ]
   }
 }

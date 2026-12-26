@@ -5,8 +5,8 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
-  SafeAreaView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fonts } from '../theme/colors';
 import type { SetupScreenProps } from '../navigation/types';
 import { useGameStore, GAME_MODES } from '../store/useGameStore';
@@ -113,7 +113,7 @@ const styles = StyleSheet.create({
   scroll: {
     paddingHorizontal: 28,
     paddingTop: 40,
-    paddingBottom: 48,
+    paddingBottom: 40,
   },
   header: {
     marginBottom: 36,
@@ -190,7 +190,7 @@ const styles = StyleSheet.create({
   modeTagline: {
     fontFamily: fonts.cormorantItalic,
     fontSize: 15,
-    color: 'rgba(253, 240, 213, 0.35)',
+    color: colors.creamDim,
   },
   modeTaglineActive: {
     color: colors.creamDim,
@@ -209,7 +209,8 @@ const styles = StyleSheet.create({
   tagChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 9,
+    minHeight: 44,
+    paddingVertical: 10,
     paddingHorizontal: 16,
     borderRadius: 24,
     borderWidth: 1,

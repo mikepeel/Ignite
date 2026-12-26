@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, SafeAreaView } from 'react-native';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fonts } from '../theme/colors';
 import { useGameStore } from '../store/useGameStore';
 import { getLevelForPoints, getNextLevel, pointsToNextLevel, LEVELS } from '../data/levels';
@@ -17,8 +18,8 @@ export default function LevelUpScreen() {
     : 1;
 
   return (
-    <SafeAreaView style={styles.root}>
-      <View style={styles.inner}>
+    <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
+      <ScrollView contentContainerStyle={styles.inner} showsVerticalScrollIndicator={false}>
         <Text style={styles.heading}>Level Up</Text>
         <View style={styles.divider} />
 
@@ -68,7 +69,7 @@ export default function LevelUpScreen() {
             );
           })}
         </View>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -79,9 +80,9 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
   },
   inner: {
-    flex: 1,
     paddingHorizontal: 28,
     paddingTop: 40,
+    paddingBottom: 32,
   },
   heading: {
     fontFamily: fonts.cinzelBold,
@@ -183,14 +184,14 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: fonts.cormorant,
     fontSize: 17,
-    color: 'rgba(253, 240, 213, 0.35)',
+    color: colors.creamDim,
   },
   roadmapNameUnlocked: {
-    color: colors.creamDim,
+    color: colors.cream,
   },
   roadmapPts: {
     fontFamily: fonts.cormorant,
     fontSize: 13,
-    color: colors.creamFaint,
+    color: colors.creamDim,
   },
 });

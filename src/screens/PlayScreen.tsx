@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Animated,
-  SafeAreaView,
+  ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { colors, fonts } from '../theme/colors';
 import { useNoRepeatDraw } from '../hooks/useNoRepeatDraw';
@@ -86,7 +87,7 @@ export default function PlayScreen() {
   };
 
   return (
-    <SafeAreaView style={styles.root}>
+    <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
       <View style={styles.header}>
         <View>
           <Text style={styles.headerMode}>{modeLabel}</Text>
@@ -106,31 +107,36 @@ export default function PlayScreen() {
 
       <View style={styles.content}>
         {card ? (
-          <Animated.View style={[styles.cardContainer, cardStyle]}>
-            <View style={styles.cardMeta}>
-              <View style={styles.levelBadge}>
-                <Text style={styles.levelText}>Level {card.level}</Text>
+          <ScrollView
+            contentContainerStyle={styles.cardScroll}
+            showsVerticalScrollIndicator={false}
+          >
+            <Animated.View style={[styles.cardContainer, cardStyle]}>
+              <View style={styles.cardMeta}>
+                <View style={styles.levelBadge}>
+                  <Text style={styles.levelText}>Level {card.level}</Text>
+                </View>
+                <Text style={styles.pointsBadge}>+{card.points} pts</Text>
               </View>
-              <Text style={styles.pointsBadge}>+{card.points} pts</Text>
-            </View>
 
-            <Text style={styles.cardTitle}>{card.title}</Text>
+              <Text style={styles.cardTitle}>{card.title}</Text>
 
-            <View style={styles.divider} />
+              <View style={styles.divider} />
 
-            <Text style={styles.cardDesc}>{card.description}</Text>
+              <Text style={styles.cardDesc}>{card.description}</Text>
 
-            <Text style={styles.duration}>{card.duration}</Text>
+              <Text style={styles.duration}>{card.duration}</Text>
 
-            <View style={styles.actions}>
-              <TouchableOpacity style={styles.skipBtn} onPress={handleSkip} activeOpacity={0.7}>
-                <Text style={styles.skipText}>SKIP</Text>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.doneBtn} onPress={handleComplete} activeOpacity={0.85}>
-                <Text style={styles.doneText}>DONE</Text>
-              </TouchableOpacity>
-            </View>
-          </Animated.View>
+              <View style={styles.actions}>
+                <TouchableOpacity style={styles.skipBtn} onPress={handleSkip} activeOpacity={0.7}>
+                  <Text style={styles.skipText}>SKIP</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.doneBtn} onPress={handleComplete} activeOpacity={0.85}>
+                  <Text style={styles.doneText}>DONE</Text>
+                </TouchableOpacity>
+              </View>
+            </Animated.View>
+          </ScrollView>
         ) : (
           <View style={styles.emptyContainer}>
             {lastResult?.type === 'complete' && (
@@ -202,8 +208,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.goldDim,
     borderRadius: 6,
+    minHeight: 44,
+    minWidth: 64,
     paddingHorizontal: 14,
-    paddingVertical: 7,
+    paddingVertical: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   diceBtnText: {
     fontFamily: fonts.cinzel,
@@ -216,6 +226,11 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     paddingHorizontal: 24,
+  },
+  cardScroll: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    paddingVertical: 16,
   },
 
   cardContainer: {
@@ -280,11 +295,13 @@ const styles = StyleSheet.create({
   },
   skipBtn: {
     flex: 1,
+    minHeight: 48,
     paddingVertical: 15,
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.creamFaint,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   skipText: {
     fontFamily: fonts.cinzel,
@@ -294,10 +311,12 @@ const styles = StyleSheet.create({
   },
   doneBtn: {
     flex: 2,
+    minHeight: 48,
     paddingVertical: 15,
     borderRadius: 8,
     backgroundColor: colors.red,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   doneText: {
     fontFamily: fonts.cinzelBold,
@@ -362,6 +381,6 @@ const styles = StyleSheet.create({
   diceLinkText: {
     fontFamily: fonts.cormorantItalic,
     fontSize: 16,
-    color: colors.goldDim,
+    color: colors.gold,
   },
 });
