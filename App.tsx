@@ -23,6 +23,8 @@ import MoreScreen from './src/screens/MoreScreen';
 import DiceScreen from './src/screens/DiceScreen';
 import AboutScreen from './src/screens/AboutScreen';
 import ContentNoticeScreen from './src/screens/ContentNoticeScreen';
+import PrivacyPolicyScreen from './src/screens/PrivacyPolicyScreen';
+import TermsScreen from './src/screens/TermsScreen';
 import { colors, fonts } from './src/theme/colors';
 import type { RootStackParamList, MainTabParamList } from './src/navigation/types';
 import { useGameStore } from './src/store/useGameStore';
@@ -133,6 +135,8 @@ export default function App() {
             />
             <Stack.Screen name="About" component={AboutScreen} />
             <Stack.Screen name="ContentNotice" component={ContentNoticeScreen} />
+            <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
+            <Stack.Screen name="Terms" component={TermsScreen} />
           </Stack.Navigator>
         </NavigationContainer>
       )}
