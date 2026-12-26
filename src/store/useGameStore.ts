@@ -37,7 +37,10 @@ interface GameState {
   markDrawn: (id: string) => void;
   resetSession: () => void;
   resetAll: () => void;
+  eraseAllLocalData: () => Promise<void>;
 }
+
+export const GAME_STORE_STORAGE_KEY = 'ignite-game-store';
 
 const DEFAULT_STATE = {
   ageVerified: false,
@@ -114,14 +117,17 @@ export const useGameStore = create<GameState>()(
           isGameActive: false,
         }),
 
-      resetAll: () =>
-        set((state) => ({
-          ...DEFAULT_STATE,
-          ageVerified: state.ageVerified,
-        })),
+      resetAll: () => set({ ...DEFAULT_STATE }),
+
+      eraseAllLocalData: async () => {
+        // Persist wraps set() and writes the new state; wait for that write,
+        // then delete the key so age confirmation and all other local data are gone.
+        await Promise.resolve(set({ ...DEFAULT_STATE }) as unknown as Promise<void>);
+        await AsyncStorage.removeItem(GAME_STORE_STORAGE_KEY);
+      },
     }),
     {
-      name: 'ignite-game-store',
+      name: GAME_STORE_STORAGE_KEY,
       storage: createJSONStorage(() => AsyncStorage),
     }
   )

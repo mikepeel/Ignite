@@ -22,7 +22,11 @@ const MODE_GLYPHS: Record<string, string> = {
 };
 
 export default function SetupScreen({ navigation }: SetupScreenProps) {
-  const { mode, offLimitsTags, setMode, toggleOffLimitsTag, startGame } = useGameStore();
+  const mode = useGameStore((s) => s.mode);
+  const offLimitsTags = useGameStore((s) => s.offLimitsTags);
+  const setMode = useGameStore((s) => s.setMode);
+  const toggleOffLimitsTag = useGameStore((s) => s.toggleOffLimitsTag);
+  const startGame = useGameStore((s) => s.startGame);
 
   function handleContinue() {
     startGame();

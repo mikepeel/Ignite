@@ -28,6 +28,7 @@ import TermsScreen from './src/screens/TermsScreen';
 import { colors, fonts } from './src/theme/colors';
 import type { RootStackParamList, MainTabParamList } from './src/navigation/types';
 import { useGameStore } from './src/store/useGameStore';
+import PrivacyCover from './src/components/PrivacyCover';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -119,30 +120,33 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <StatusBar style="light" backgroundColor={colors.bg} />
-      {!ageVerified ? (
-        <AgeGateScreen />
-      ) : (
-        <NavigationContainer>
-          <Stack.Navigator
-            screenOptions={{ headerShown: false, animation: 'fade' }}
-            initialRouteName={hasOnboarded ? 'Main' : 'Welcome'}
-          >
-            <Stack.Screen name="Welcome" component={WelcomeScreen} />
-            <Stack.Screen name="Setup" component={SetupScreen} />
-            <Stack.Screen name="Main" component={MainTabs} />
-            <Stack.Screen
-              name="Dice"
-              component={DiceScreen}
-              options={{ animation: 'slide_from_bottom' }}
-            />
-            <Stack.Screen name="About" component={AboutScreen} />
-            <Stack.Screen name="ContentNotice" component={ContentNoticeScreen} />
-            <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
-            <Stack.Screen name="Terms" component={TermsScreen} />
-          </Stack.Navigator>
-        </NavigationContainer>
-      )}
+      <View style={{ flex: 1 }}>
+        <StatusBar style="light" backgroundColor={colors.bg} />
+        {!ageVerified ? (
+          <AgeGateScreen />
+        ) : (
+          <NavigationContainer>
+            <Stack.Navigator
+              screenOptions={{ headerShown: false, animation: 'fade' }}
+              initialRouteName={hasOnboarded ? 'Main' : 'Welcome'}
+            >
+              <Stack.Screen name="Welcome" component={WelcomeScreen} />
+              <Stack.Screen name="Setup" component={SetupScreen} />
+              <Stack.Screen name="Main" component={MainTabs} />
+              <Stack.Screen
+                name="Dice"
+                component={DiceScreen}
+                options={{ animation: 'slide_from_bottom' }}
+              />
+              <Stack.Screen name="About" component={AboutScreen} />
+              <Stack.Screen name="ContentNotice" component={ContentNoticeScreen} />
+              <Stack.Screen name="PrivacyPolicy" component={PrivacyPolicyScreen} />
+              <Stack.Screen name="Terms" component={TermsScreen} />
+            </Stack.Navigator>
+          </NavigationContainer>
+        )}
+        <PrivacyCover />
+      </View>
     </SafeAreaProvider>
   );
 }
