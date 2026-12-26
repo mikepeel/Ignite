@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fonts } from '../theme/colors';
 import type { ContentNoticeScreenProps } from '../navigation/types';
 
@@ -60,8 +61,8 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.creamFaint,
   },
   closeBtn: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     justifyContent: 'center',
   },
   closeText: {
@@ -77,7 +78,7 @@ const styles = StyleSheet.create({
     color: colors.gold,
     letterSpacing: 4,
   },
-  headerSpacer: { width: 40 },
+  headerSpacer: { width: 44 },
   scroll: {
     paddingHorizontal: 28,
     paddingTop: 36,

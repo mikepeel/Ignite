@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView, Alert } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Alert, ScrollView } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fonts } from '../theme/colors';
 import { useGameStore } from '../store/useGameStore';
 import { useNavigation } from '@react-navigation/native';
@@ -42,8 +43,8 @@ export default function MoreScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.root}>
-      <View style={styles.inner}>
+    <SafeAreaView style={styles.root} edges={['top', 'left', 'right']}>
+      <ScrollView contentContainerStyle={styles.inner} showsVerticalScrollIndicator={false}>
         <Text style={styles.heading}>More</Text>
         <View style={styles.divider} />
 
@@ -64,7 +65,7 @@ export default function MoreScreen() {
         <Text style={styles.legal}>
           For consenting adults 18 and over. All content is fictional and intended for entertainment.
         </Text>
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -75,9 +76,10 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
   },
   inner: {
-    flex: 1,
+    flexGrow: 1,
     paddingHorizontal: 28,
     paddingTop: 40,
+    paddingBottom: 24,
   },
   heading: {
     fontFamily: fonts.cinzelBold,
@@ -127,16 +129,16 @@ const styles = StyleSheet.create({
   version: {
     fontFamily: fonts.cinzel,
     fontSize: 11,
-    color: colors.creamFaint,
+    color: colors.creamDim,
     letterSpacing: 2,
     marginTop: 'auto',
     paddingBottom: 8,
   },
   legal: {
     fontFamily: fonts.cormorant,
-    fontSize: 13,
-    color: 'rgba(253,240,213,0.25)',
-    lineHeight: 19,
+    fontSize: 14,
+    color: colors.creamDim,
+    lineHeight: 20,
     paddingBottom: 16,
   },
 });

@@ -4,8 +4,8 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  SafeAreaView,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fonts } from '../theme/colors';
 import type { WelcomeScreenProps } from '../navigation/types';
 import { useGameStore } from '../store/useGameStore';
@@ -71,7 +71,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
     justifyContent: 'space-between',
     paddingHorizontal: 32,
-    paddingBottom: 32,
+    paddingBottom: 20,
   },
   heroSection: {
     flex: 1,
@@ -80,9 +80,9 @@ const styles = StyleSheet.create({
   },
   title: {
     fontFamily: fonts.cinzelBold,
-    fontSize: 72,
+    fontSize: 64,
     color: colors.cream,
-    letterSpacing: 14,
+    letterSpacing: 10,
   },
   divider: {
     width: 120,
@@ -153,8 +153,8 @@ const styles = StyleSheet.create({
   },
   ageNote: {
     fontFamily: fonts.cormorant,
-    fontSize: 13,
-    color: colors.creamFaint,
+    fontSize: 14,
+    color: colors.creamDim,
     letterSpacing: 0.3,
   },
 });

@@ -1,12 +1,12 @@
 import React, { useRef, useState } from 'react';
 import {
   Animated,
-  SafeAreaView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import type { DiceScreenProps } from '../navigation/types';
 import { colors, fonts } from '../theme/colors';
 import { rollDice } from '../data/dice';
@@ -51,7 +51,13 @@ export default function DiceScreen({ navigation }: DiceScreenProps) {
   return (
     <SafeAreaView style={styles.root}>
       <View style={styles.header}>
-        <TouchableOpacity style={styles.closeBtn} onPress={() => navigation.goBack()} activeOpacity={0.7}>
+        <TouchableOpacity
+          style={styles.closeBtn}
+          onPress={() => navigation.goBack()}
+          activeOpacity={0.7}
+          accessibilityRole="button"
+          accessibilityLabel="Close"
+        >
           <Text style={styles.closeText}>✕</Text>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>THE DICE</Text>
@@ -111,8 +117,8 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.creamFaint,
   },
   closeBtn: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     justifyContent: 'center',
   },
   closeText: {
@@ -128,7 +134,7 @@ const styles = StyleSheet.create({
     color: colors.gold,
     letterSpacing: 4,
   },
-  headerSpacer: { width: 40 },
+  headerSpacer: { width: 44 },
 
   content: {
     flex: 1,
@@ -174,7 +180,7 @@ const styles = StyleSheet.create({
   dieLabel: {
     fontFamily: fonts.cinzel,
     fontSize: 9,
-    color: colors.goldDim,
+    color: colors.gold,
     letterSpacing: 2,
   },
 

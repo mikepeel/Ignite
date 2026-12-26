@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { colors, fonts } from '../theme/colors';
 import { useGameStore } from '../store/useGameStore';
 
@@ -78,7 +79,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.bg,
     justifyContent: 'space-between',
     paddingHorizontal: 32,
-    paddingBottom: 32,
+    paddingBottom: 20,
   },
   heroSection: {
     flex: 1,
@@ -88,9 +89,9 @@ const styles = StyleSheet.create({
   },
   brand: {
     fontFamily: fonts.cinzelBold,
-    fontSize: 72,
+    fontSize: 64,
     color: colors.cream,
-    letterSpacing: 14,
+    letterSpacing: 10,
   },
   kicker: {
     fontFamily: fonts.cinzel,
