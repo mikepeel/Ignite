@@ -1,6 +1,24 @@
-# IGNITE App Store checklist
+# IGNITE store checklist
 
-Draft metadata and remaining manual steps for the first iOS submission.
+Draft metadata and remaining manual steps for the first iOS and Google Play submissions.
+
+## Target Rollout Territories
+
+Phase 1 is the initial launch set. Hold every other territory until the notes below are cleared.
+
+### Phase 1 (Initial Launch)
+
+- United States
+- Canada
+- United Kingdom
+- Australia
+
+### Deferred / Held
+
+- **EU:** hold until the LLC and Apple DSA trader contact details are finalized.
+- **Territories with strict adult-content or local ICP/filing restrictions:** hold China, South Korea, and restricted Middle East regions.
+
+Use the same Phase 1 country list in App Store Connect and Google Play Console.
 
 ## Draft App Store Connect metadata
 
@@ -65,3 +83,14 @@ Privacy Policy URL is required in App Store Connect even when no data is collect
 4. **App Store screenshots.** Capture required iPhone screenshots (and iPad if `supportsTablet` stays enabled) from a production-like build: age gate, play, More, Privacy Policy, and Terms of Use. Do not include explicit prompt text in store screenshots.
 5. **App Review notes.** Mention the 18+ age gate, that all data is local, that Reset Current Session clears the current session's drawn cards, and that Erase All Local Data deletes the on-device store and returns the app to the age gate.
 6. **Export compliance.** `ITSAppUsesNonExemptEncryption` is set to `false` because the app uses only standard OS encryption.
+
+## Google Play Console Readiness Checklist
+
+1. **Confirm the final `android.package`.** The project currently uses `com.mikepeel.ignite`, matching `ios.bundleIdentifier`. Change it in `app.json` before Play Console registration if a different ID should be used. The package name cannot be changed after the app is created.
+2. **Register a Play Console account.** Google Play charges a **$25** one-time registration fee.
+3. **Data safety form.** Declare that the app collects **zero data** and is **offline only**. Age confirmation, progress, points, preferences, and session history stay on-device in AsyncStorage. There is no account, server, ads, analytics, or tracking.
+4. **IARC content rating.** Complete the IARC questionnaire for mature romantic and intimate themes and select **18+**. The in-app age gate already requires an 18+ confirmation.
+5. **Hosted Privacy Policy URL.** Use the same public HTTPS Privacy Policy URL as iOS. The in-app Privacy Policy screen is not a substitute for the hosted URL.
+6. **Closed testing for new personal accounts.** Personal Play accounts created after 13 November 2023 must run a closed test with at least **12 testers** opted in continuously for **14 days** before applying for production access.
+7. **Upload the production `.aab`.** Build with `eas build --platform android --profile production`. Play requires an Android App Bundle. Use `eas build --platform android --profile preview` for a sideloadable APK. Confirm the uploaded bundle targets the current Play API level.
+8. **Phase 1 countries.** In Play Console, make the app available in the United States, Canada, the United Kingdom, and Australia only, matching the target rollout above.
